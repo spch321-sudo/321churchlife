@@ -45,7 +45,7 @@ body.crOn .top{top:calc(40px + env(safe-area-inset-top));padding-top:10px}
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sbody"></div></div>
 <div id="toast" class="toast"></div>
 <script>
-var APPVER = '1.2.202610252246-chen-cr1031-ws3-fs1103-xz1103-au1103-xzm1103-rf1105-fw1105hko-cc1109-cg1109-td1109-at1109-pf1109-np1109-sv1109-xj1109-ct1109-hb1109-tm1109-ub1109-dm1109-sh1109-rc1109-nt1109-nv1109-ln1109-wa1110-em1110-ff1110-oz1110-nf1110-xa1110-fs1110-lk1110-vf1110-vv1110-vb1110-kb1110-kf1110-xl1111-vf1111-lg1111';
+var APPVER = '1.2.202610252246-chen-cr1031-ws3-fs1103-xz1103-au1103-xzm1103-rf1105-fw1105hko-cc1109-cg1109-td1109-at1109-pf1109-np1109-sv1109-xj1109-ct1109-hb1109-tm1109-ub1109-dm1109-sh1109-rc1109-nt1109-nv1109-ln1109-wa1110-em1110-ff1110-oz1110-nf1110-xa1110-fs1110-lk1110-vf1110-vv1110-vb1110-kb1110-kf1110-xl1111-vf1111-lg1111-lp1205';
 var KEY = 'cl321';
 var SVC = { xz: 'https://xiaozhi-proxy.spch321.workers.dev', tts: 'https://azure-tts.spch321.workers.dev', model: 'claude-sonnet-4-6' };
 var STAGES = [[1, 1, 8, 's1'], [2, 9, 21, 's2'], [3, 22, 30, 's3'], [4, 31, 44, 's4'], [5, 45, 52, 's5']];
@@ -193,8 +193,17 @@ var AUPD = (function () {
     return 'zh';
   }
   function T(k) { return (TX[lg()] || TX.zh)[k]; }
-  function ssGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
-  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } }
+  /* 防無限重整的記號：優先放 sessionStorage；內嵌瀏覽器若擋掉或每次重整就清空，改用 localStorage（附時間，30 分鐘內有效）接力 */
+  function ssGet(k) {
+    var v = ''; try { v = sessionStorage.getItem(k) || ''; } catch (e) { }
+    if (v) return v;
+    try { var r = (localStorage.getItem('aupd.' + k) || '').split('|'); if (r[0] && r[1] && now() - +r[1] < 1800000) return r[0]; } catch (e) { }
+    return '';
+  }
+  function ssSet(k, v) {
+    try { sessionStorage.setItem(k, v); } catch (e) { }
+    try { localStorage.setItem('aupd.' + k, v ? v + '|' + now() : ''); } catch (e) { }
+  }
   function say(m) {
     if (CFG.toast) { try { CFG.toast(m); return; } catch (e) { } }
     var t = document.getElementById('aupd-toast');

@@ -1,3 +1,5 @@
+**1-lp1205：** 修正內嵌瀏覽器擋住 sessionStorage 時自動更新無限重整（防重整記號改由 localStorage 接力）。
+
 # 321教會生活（321 Church Life）v1.2
 
 
