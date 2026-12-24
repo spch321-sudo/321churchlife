@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><script>window.XLS={ko:1,ja:1,id:1,ceb:1};window.XLC={
+<head>
+<script>/* xc321-native：裝置語音，中文優先曉辰 */(function(){try{var ss=window.speechSynthesis;if(!ss||ss.__xc)return;var sp=ss.speak.bind(ss);ss.__xc=1;ss.speak=function(u){try{if(u&&!u.voice&&/^zh/i.test(u.lang||'')){var vs=ss.getVoices()||[];for(var i=0;i<vs.length;i++){if(/曉辰|晓辰|Xiaochen/i.test(vs[i].name||'')){u.voice=vs[i];u.lang=vs[i].lang||u.lang;break;}}}}catch(e){}return sp(u);};}catch(e){}})();</script>
+<script>window.XLS={ko:1,ja:1,id:1,ceb:1};window.XLC={
 ko:{bcp:'ko-KR',nm:'한국어',sh:'한',xz:'샤오즈',more:'조금 더 깊이 생각해 보면 이렇게 볼 수 있어요. ',pray:'함께 기도해요. ',next:function(t){return '다음은 "'+t+'"예요. ';},note:'내 묵상: ',mx:170,sp:300,cps:8,lg:220,lim:170,serif:'"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif',sans:'"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',ref:function(b,c,v,v2){return b+' '+c+'장 '+v+(v2?'절에서 '+v2+'절':'절');},num:['삼이일','구이영','이삼오'],friend:'형제자매'},
 ja:{bcp:'ja-JP',nm:'日本語',sh:'日',xz:'シャオジー',more:'もう少し深く考えるなら、このように考えてみましょう。',pray:'ご一緒に祈りましょう。',next:function(t){return '次は「'+t+'」です。';},note:'わたしの黙想：',mx:130,sp:250,cps:5,lg:200,lim:140,serif:'"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif',sans:'"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif',ref:function(b,c,v,v2){return b+c+'章'+v+'節'+(v2?'から'+v2+'節':'');},num:['さんにいち','きゅうにぜろ','にさんご'],friend:'兄弟姉妹',sleepOn:function(n){return 'おやすみタイマー：'+n+'分後に朗読を止めます';},sleepOff:'おやすみタイマーをオフにしました',sleepStop:'おやすみタイマー：朗読を止めました'},
 id:{bcp:'id-ID',nm:'Bahasa Indonesia',sh:'ID',xz:'Xiaozhi',more:'Jika ingin merenung lebih dalam, pikirkanlah ini. ',pray:'Mari kita berdoa bersama. ',next:function(t){return 'Berikutnya: '+t+'. ';},note:'Renunganku: ',mx:300,sp:560,cps:13,lg:420,lim:300,ref:function(b,c,v,v2){return b.replace(/\.$/,'')+' pasal '+c+(v2?' ayat '+v+' sampai '+v2:' ayat '+v);},num:['tiga dua satu','sembilan dua nol','dua tiga lima'],friend:'saudara',sleepOn:function(n){return 'Pengatur waktu tidur: berhenti dalam '+n+' menit';},sleepOff:'Pengatur waktu tidur dimatikan',sleepStop:'Pengatur waktu tidur: pembacaan dihentikan'},
@@ -45,7 +47,7 @@ body.crOn .top{top:calc(40px + env(safe-area-inset-top));padding-top:10px}
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sbody"></div></div>
 <div id="toast" class="toast"></div>
 <script>
-var APPVER = '1.2.202610252246-chen-cr1031-ws3-fs1103-xz1103-au1103-xzm1103-rf1105-fw1105hko-cc1109-cg1109-td1109-at1109-pf1109-np1109-sv1109-xj1109-ct1109-hb1109-tm1109-ub1109-dm1109-sh1109-rc1109-nt1109-nv1109-ln1109-wa1110-em1110-ff1110-oz1110-nf1110-xa1110-fs1110-lk1110-vf1110-vv1110-vb1110-kb1110-kf1110-xl1111-vf1111-lg1111-lp1205-st1205b-pn1220-gn1220bc-bg1221h-sp1222-pn1222';
+var APPVER = '1.2.202610252246-chen-cr1031-ws3-fs1103-xz1103-au1103-xzm1103-rf1105-fw1105hko-cc1109-cg1109-td1109-at1109-pf1109-np1109-sv1109-xj1109-ct1109-hb1109-tm1109-ub1109-dm1109-sh1109-rc1109-nt1109-nv1109-ln1109-wa1110-em1110-ff1110-oz1110-nf1110-xa1110-fs1110-lk1110-vf1110-vv1110-vb1110-kb1110-kf1110-xl1111-vf1111-lg1111-lp1205-st1205b-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224';
 var KEY = 'cl321';
 var SVC = { xz: 'https://xiaozhi-proxy.spch321.workers.dev', tts: 'https://azure-tts.spch321.workers.dev', model: 'claude-sonnet-4-6' };
 var STAGES = [[1, 1, 8, 's1'], [2, 9, 21, 's2'], [3, 22, 30, 's3'], [4, 31, 44, 's4'], [5, 45, 52, 's5']];
@@ -154,7 +156,7 @@ ja: [['keita', 'ja-JP-KeitaNeural'], ['nanami', 'ja-JP-NanamiNeural'], ['daichi'
 id: [['ardi', 'id-ID-ArdiNeural'], ['gadis', 'id-ID-GadisNeural']],
 ceb: [['angelo', 'fil-PH-AngeloNeural'], ['blessica', 'fil-PH-BlessicaNeural']]
 };
-function voiceName() { var vs = VOICES[L()], k = S.set.voice; for (var i = 0; i < vs.length; i++) if (vs[i][0] === k) return vs[i][1]; return vs[0][1]; }
+function voiceName() { var vs = VOICES[L()], k = S.set.xv ? S.set.voice : 'xiaochen', i; for (i = 0; i < vs.length; i++) if (vs[i][0] === k) return vs[i][1]; for (i = 0; i < vs.length; i++) if (vs[i][0] === 'xiaochen') return vs[i][1]; return vs[0][1]; }   /* 預設朗讀聲音：曉辰；自己選過（xv）才照選擇 */
 function rateAttr() { return (S.set.rate >= 0 ? '+' : '') + (S.set.rate * 5) + '%'; }
 var BUSY = false;
 /* ---------- 自動更新 AUPD（ES5，321 系 App 共用）----------
@@ -1109,7 +1111,7 @@ var th = [['', T('auto')], ['light', T('light')], ['dark', T('dark')]];
 for (var t = 0; t < th.length; t++) h += '<button class="' + (S.set.theme === th[t][0] ? 'on' : '') + '" onclick="S.set.theme=\'' + th[t][0] + '\';save();render()">' + esc(th[t][1]) + '</button>';
 h += '</div></div>';
 h += '<div class="card"><p class="eyebrow">' + esc(isX() ? XLC[L()].xz : (L() === 'en' ? 'Xiaozhi' : '小智')) + '</p>' + XZ2.settingsHtml() + '</div>';
-h += '<div class="card"><p class="eyebrow">' + esc(T('voice')) + '</p><label class="chk"><input type="checkbox" ' + (S.set.human ? 'checked' : '') + ' onchange="S.set.human=this.checked?1:0;save()">' + esc(T('humanVoice')) + '</label><select style="margin-top:10px" onchange="S.set.voice=this.value;save()">';
+h += '<div class="card"><p class="eyebrow">' + esc(T('voice')) + '</p><label class="chk"><input type="checkbox" ' + (S.set.human ? 'checked' : '') + ' onchange="S.set.human=this.checked?1:0;save()">' + esc(T('humanVoice')) + '</label><select style="margin-top:10px" onchange="S.set.voice=this.value;S.set.xv=1;save()">';
 var vs = VOICES[L()];
 for (var v = 0; v < vs.length; v++) h += '<option value="' + vs[v][0] + '"' + (voiceName() === vs[v][1] ? ' selected' : '') + '>' + esc(T('v_' + vs[v][0])) + '</option>';
 h += '</select><p class="eyebrow" style="margin-top:12px">' + esc(T('rate')) + '</p><div class="seg">';
