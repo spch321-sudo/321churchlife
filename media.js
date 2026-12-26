@@ -630,7 +630,7 @@ async function shareBlob(blob, mime, kind, dlOnly) {
   let f = null; try { f = new File([blob], name, { type: mime }); } catch (e) { }
   if (f && navigator.canShare && navigator.canShare({ files: [f] }) && (!dlOnly || isIOS())) {
     if (isIOS()) toast2(M('saveIOSv'), 5000);
-    try { await navigator.share({ files: [f], title: T('appName') }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   const u = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = u; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
